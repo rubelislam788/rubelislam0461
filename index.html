@@ -11,18 +11,21 @@
 <meta property="og:title" content="MD Rubel Islam | Content Creator, Researcher and Artist" />
 <meta property="og:description" content="Content creation, research, visual storytelling and handmade art by MD Rubel Islam, creating since 2020." />
 <meta property="og:url" content="https://rubel-islam-portfolio.vercel.app/" />
+<meta property="og:site_name" content="MD Rubel Islam" />
 <meta property="og:image" content="https://avatars.githubusercontent.com/u/79092621?v=4&s=400" />
+<meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="400" />
 <meta property="og:image:height" content="400" />
-<meta property="og:image:alt" content="MD Rubel Islam profile photo" />
+<meta property="og:image:alt" content="Profile photo of MD Rubel Islam" />
 <link rel="canonical" href="https://rubel-islam-portfolio.vercel.app/" />
 <meta name="robots" content="index, follow" />
-<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="MD Rubel Islam | Content Creator, Researcher and Artist" />
 <meta name="twitter:description" content="Content creator, researcher and artist. Creating since 2020, 9,728 followers on X checked December 2026." />
 <meta name="theme-color" content="#060b1e" />
 <meta name="twitter:creator" content="@rubelislam0461" />
 <meta name="twitter:image" content="https://avatars.githubusercontent.com/u/79092621?v=4&s=400" />
+<meta name="twitter:image:alt" content="Profile photo of MD Rubel Islam" />
 <meta name="twitter:site" content="@rubelislam0461" />
 <meta property="og:locale" content="en_US" />
 <meta name="author" content="MD Rubel Islam" />
@@ -1065,7 +1068,7 @@
 
   /* ---------- header entrance, hide on scroll down, link underlines ---------- */
   header{animation:headerIn .85s var(--ease) .15s both;transition:transform .5s var(--ease),background-color .35s ease,box-shadow .35s ease}
-  @keyframes headerIn{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes headerIn{from{transform:translateY(-26px)}to{transform:translateY(0)}}
   header.nav-hidden{transform:translateY(-112%)}
   nav.main-nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:9px;height:1.5px;background:var(--accent-light);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
   nav.main-nav a:hover::after,nav.main-nav a.active::after{transform:scaleX(1);transform-origin:left}
@@ -1105,12 +1108,15 @@
   .hero-actions .btn{animation:btnIn .75s var(--ease) both}
   .hero-actions .btn:nth-child(1){animation-delay:.48s}
   .hero-actions .btn:nth-child(2){animation-delay:.56s}
-  @keyframes btnIn{from{opacity:0;transform:translateY(24px) scale(.96)}45%{opacity:1}to{opacity:1;transform:translateY(0) scale(1)}}
+  @keyframes btnIn{from{transform:translateY(24px) scale(.96)}to{transform:translateY(0) scale(1)}}
   .hero-socials .social-pill{animation:pillIn .7s var(--ease) both}
   .hero-socials .social-pill:nth-child(1){animation-delay:.62s}
   .hero-socials .social-pill:nth-child(2){animation-delay:.69s}
   .hero-socials .social-pill:nth-child(3){animation-delay:.76s}
-  @keyframes pillIn{from{opacity:0;transform:translateY(22px) scale(.94)}45%{opacity:1}to{opacity:1;transform:translateY(0) scale(1)}}
+  @keyframes pillIn{from{transform:translateY(22px) scale(.94)}to{transform:translateY(0) scale(1)}}
+  /* hero-bottom holds the CTA buttons and social pills: rise with motion only, never opacity 0, so the controls stay operable throughout the entrance */
+  .hero .hero-bottom.rise{animation-name:riseMove}
+  @keyframes riseMove{from{transform:translateY(26px)}to{transform:none}}
   .social-pill .soc-badge{transition:transform .45s var(--ease)}
   .social-pill:hover .soc-badge,.social-pill:focus-visible .soc-badge{transform:rotate(-10deg) scale(1.14)}
   .social-pill.copied .soc-badge{transform:scale(1.18)}
@@ -1261,6 +1267,32 @@
   .profile-float{transition:opacity .55s ease}
   html.intro .hero-card,html.intro-done .hero-card{animation:none}
   html.intro .hero-card img,html.intro .hero-ring,html.intro .hero-sparks i,html.intro .name-sq,html.intro .avail .dot::after{animation-play-state:paused!important}
+  /* Character framing fix: the portrait box was narrower than the
+     image scaled to its height (560px box, ~764px image), so
+     overflow:hidden sliced straight through the hair and jacket on
+     both sides. On desktop the box now takes the image's own
+     768/864 aspect ratio and the image fills it exactly, so the
+     whole character shows at the same height, head still raised
+     into the cover band and bust still cropped by the hero bottom.
+     Only the outermost 3.5% feathers out, softening the jacket
+     edge that runs off the source frame; the hair sits well inside
+     that. The intro flying copy matches, so it lands on the same
+     uncropped framing. Small screens keep the display-filling
+     crop, where the subject itself stays inside the frame. */
+  @media (min-width:861px){
+    .profile-float{
+      width:auto;max-width:none;aspect-ratio:768/864;
+      -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 3.5%,#000 96.5%,transparent 100%);
+              mask-image:linear-gradient(90deg,transparent 0,#000 3.5%,#000 96.5%,transparent 100%);
+    }
+    .hero-card img{left:0;width:100%;height:100%;transform:none}
+    @keyframes portraitFloat{from{transform:translateY(0)}to{transform:translateY(-17px)}}
+    .intro-fly{
+      -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 3.5%,#000 96.5%,transparent 100%);
+              mask-image:linear-gradient(90deg,transparent 0,#000 3.5%,#000 96.5%,transparent 100%);
+    }
+    .intro-fly img{left:0;width:100%;height:100%;transform:none}
+  }
   /* CREATE statement word */
   .statement p.create-word{margin:0 0 8px;font-size:clamp(3.6rem,10.5vw,9.4rem);max-width:none;line-height:.92}
   .statement-inner{margin-top:10px}
