@@ -1312,6 +1312,62 @@
     .profile-float{width:min(92vw,540px);bottom:6.5%;height:calc(100% + clamp(6px,2svh,24px))}
     .statement p.create-word{font-size:19vw}
   }
+  /* ============================================================
+     Mobile hero masthead: header, role line and PORTFOLIO each get
+     their own clean row over a darkened cover band, and the
+     character head rises into the cover below the word, so no
+     text sits on the head and the full word reads in one line.
+     Desktop composition is untouched.
+     ============================================================ */
+  @media (max-width:760px){
+    :root{--cover-h:clamp(172px,23.5svh,198px)}
+    header{
+      padding:10px 16px;
+      background:rgba(4,7,20,.58);
+      -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+      border-bottom:1px solid var(--line-soft);
+    }
+    .logo{font-size:.92rem;padding:0}
+    .menu-btn{background:rgba(6,11,30,.55)}
+    .cover-band img{object-position:center 36%;filter:brightness(.84) saturate(1.02)}
+    .cover-band::before{background:linear-gradient(180deg,rgba(4,7,20,.74) 0%,rgba(4,7,20,.44) 42%,rgba(4,7,20,.68) 78%,rgba(6,11,30,.94) 100%)}
+    .hero{min-height:0}
+    .hero-role{
+      position:absolute;top:calc(-1 * var(--cover-h) + 76px);left:0;right:0;z-index:9;
+      width:auto;max-width:none;margin:0;padding:0 14px;
+      border:0;border-radius:0;background:none;
+      -webkit-backdrop-filter:none;backdrop-filter:none;
+      flex-wrap:nowrap;gap:.85em;line-height:1.2;
+      font-size:clamp(.62rem,2.9vw,.78rem);letter-spacing:.22em;
+    }
+    .hero-role span + span::before{display:inline;margin-right:.85em}
+    .display-word{
+      top:calc(-1 * var(--cover-h) + 104px);z-index:8;
+      justify-content:center;gap:.02em;padding:0 8px;
+      font-size:clamp(2.9rem,13.6vw,5rem);
+      filter:drop-shadow(0 6px 22px rgba(4,7,20,.65));
+    }
+    .profile-float{bottom:-5.25%;height:calc(100% + 48px)}
+    .hero-ring{opacity:.5}
+  }
+  @media (max-width:640px){
+    .profile-float{left:50%;transform:translateX(-50%);width:min(94vw,540px)}
+    .hero-overlay{
+      left:16px;right:16px;width:auto;gap:11px;
+      bottom:calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    }
+    .hero-top{gap:10px}
+    .hero-name{font-size:2.02rem}
+    .hero-tag{font-size:1.06rem;margin-top:4px}
+    .avail{font-size:.79rem;padding:8px 13px}
+    .hero-actions .btn{padding:13px 10px}
+    .hero-socials .social-pill{padding:6px;min-height:50px}
+  }
+  @media (max-width:380px){
+    .hero-role{font-size:.6rem;letter-spacing:.17em;gap:.7em}
+    .hero-role span + span::before{margin-right:.7em}
+    .display-word{font-size:13.2vw}
+  }
   @media (prefers-reduced-motion:reduce){
     .preloader,.cursor-dot,.cursor-ring,.orb{display:none!important}
     .w-in{transform:none!important;opacity:1!important}
